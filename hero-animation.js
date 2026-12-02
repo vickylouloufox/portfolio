@@ -4,8 +4,8 @@
   const _css = getComputedStyle(document.documentElement);
   const _tok = n => _css.getPropertyValue(`--hero-${n}-bg`).trim();
   const _txt = n => _css.getPropertyValue(`--hero-${n}-text`).trim();
-  const PALETTES = [1, 2, 3].map(n => ({ bg: _tok(n), text: _txt(n) }));
-  const PALETTE = PALETTES[Math.floor(Math.random() * PALETTES.length)];
+  // Always peach and blue (was a random pick from three palettes)
+  const PALETTE = { bg: _css.getPropertyValue('--peach').trim(), text: _css.getPropertyValue('--cobalt').trim() };
 
   function rand(a, b)    { return a + Math.random() * (b - a); }
   function randInt(a, b) { return Math.round(rand(a, b)); }
